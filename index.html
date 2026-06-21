@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>후쿠오카 텐진 맛집 스코어 가이드</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;700;800&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --indigo:#16263f;
+    --indigo-2:#1f3556;
+    --kaki:#d9521f;
+    --kaki-soft:#e87a4a;
+    --paper:#f4ede0;
+    --paper-2:#ebe1cf;
+    --ink:#1a160f;
+    --muted:#7d7361;
+    --line:#d8cbb2;
+    --gold:#b8862f;
+    --good:#4f7a4a;
+    --warn:#b6772a;
+    --bad:#a8492f;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:'Noto Sans KR',sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:0 16px 80px}
+
+  /* ---- header ---- */
+  header{
+    background:var(--indigo);
+    color:var(--paper);
+    padding:30px 0 64px;
+    position:relative;
+    overflow:hidden;
+  }
+  header .inner{max-width:760px;margin:0 auto;padding:0 20px;position:relative;z-index:2}
+  .eyebrow{
+    font-size:12px;letter-spacing:.32em;text-transform:uppercase;
+    color:var(--kaki-soft);font-weight:700;margin-bottom:12px;
+  }
+  header h1{
+    font-family:'Shippori Mincho',serif;font-weight:800;
+    font-size:clamp(28px,7vw,44px);line-height:1.15;letter-spacing:-.01em;
+  }
+  header h1 .jp{display:block;font-size:.5em;letter-spacing:.18em;color:#b9c4d4;font-weight:600;margin-top:8px}
+  header p.sub{margin-top:16px;color:#c3ccd9;font-size:14px;max-width:46ch}
+  .noren{
+    position:absolute;top:0;left:0;right:0;height:8px;
+    background:repeating-linear-gradient(90deg,var(--kaki) 0 40px,var(--indigo-2) 40px 44px);
+    opacity:.9;
+  }
+
+  /* ---- method card ---- */
+  .method{
+    background:var(--paper-2);
+    border:1px solid var(--line);
+    border-radius:14px;
+    margin-top:-44px;position:relative;z-index:3;
+    padding:18px 18px 8px;
+  }
+  .method h2{font-size:13px;letter-spacing:.04em;color:var(--muted);font-weight:700;margin-bottom:12px;text-transform:uppercase}
+  .axes{display:flex;flex-wrap:wrap;gap:8px 14px;margin-bottom:12px}
+  .axis{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:500}
+  .axis .dot{width:9px;height:9px;border-radius:50%}
+  .axis.taste .dot{background:var(--kaki)}
+  .axis.value .dot{background:var(--gold)}
+  .axis.rep .dot{background:var(--indigo)}
+  .axis.access .dot{background:var(--good)}
+  .axis.conv .dot{background:#9a8fb0}
+  .method .note{font-size:12px;color:var(--muted);border-top:1px dashed var(--line);padding:10px 0;line-height:1.5}
+
+  /* ---- tabs ---- */
+  .tabs{
+    display:flex;gap:6px;overflow-x:auto;padding:18px 0 6px;
+    position:sticky;top:0;background:var(--paper);z-index:20;
+    -webkit-overflow-scrolling:touch;scrollbar-width:none;
+  }
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{
+    flex:0 0 auto;border:1px solid var(--line);background:#fff;
+    color:var(--ink);border-radius:999px;padding:8px 15px;font-size:13.5px;
+    font-weight:700;cursor:pointer;white-space:nowrap;transition:.15s;
+    font-family:'Noto Sans KR',sans-serif;
+  }
+  .tab .n{font-family:'Shippori Mincho',serif;color:var(--muted);margin-right:5px;font-size:12px}
+  .tab:hover{border-color:var(--kaki-soft)}
+  .tab.on{background:var(--indigo);color:var(--paper);border-color:var(--indigo)}
+  .tab.on .n{color:var(--kaki-soft)}
+
+  /* ---- section ---- */
+  .section{display:none;padding-top:6px}
+  .section.on{display:block;animation:fade .25s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .sec-head{display:flex;align-items:baseline;gap:12px;margin:18px 2px 4px}
+  .sec-head h3{font-family:'Shippori Mincho',serif;font-size:24px;font-weight:800}
+  .sec-head .cnt{font-size:12px;color:var(--muted);font-weight:600}
+  .sec-note{
+    font-size:12.5px;color:var(--warn);background:#fbf2e3;border:1px solid #ecd9b6;
+    border-radius:10px;padding:9px 12px;margin:10px 2px 4px;display:flex;gap:8px;
+  }
+  .sec-note b{color:var(--bad)}
+
+  /* ---- card ---- */
+  .card{
+    background:#fff;border:1px solid var(--line);border-radius:16px;
+    padding:16px 16px 14px;margin-top:14px;position:relative;
+    box-shadow:0 1px 0 rgba(0,0,0,.02);
+  }
+  .card .rank{
+    position:absolute;top:-9px;left:14px;font-family:'Shippori Mincho',serif;
+    font-weight:800;font-size:12px;letter-spacing:.05em;
+    background:var(--indigo);color:var(--paper);padding:2px 9px;border-radius:6px;
+  }
+  .card.top .rank{background:var(--kaki)}
+  .card-top{display:flex;gap:14px;align-items:flex-start}
+  .stamp{
+    flex:0 0 auto;width:58px;height:58px;border-radius:50%;
+    border:2.5px solid var(--kaki);color:var(--kaki);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    font-family:'Shippori Mincho',serif;line-height:1;margin-top:2px;
+  }
+  .stamp .v{font-size:21px;font-weight:800}
+  .stamp .l{font-size:8px;letter-spacing:.08em;margin-top:2px;color:var(--kaki-soft)}
+  .meta{flex:1;min-width:0}
+  .name-ko{font-weight:900;font-size:17px;line-height:1.25}
+  .name-jp{font-size:12px;color:var(--muted);margin-top:2px}
+  .badges{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+  .badge{
+    font-size:11px;font-weight:700;padding:2px 8px;border-radius:6px;
+    background:var(--paper-2);color:#5a513e;border:1px solid var(--line);
+  }
+  .badge.g{background:#eaf2e8;color:var(--good);border-color:#cfe0cb}
+  .badge.r{background:#f6e7e1;color:var(--bad);border-color:#e8cabd}
+  .badge.star{background:var(--indigo);color:var(--paper);border-color:var(--indigo)}
+
+  /* bars */
+  .bars{margin-top:13px;display:grid;grid-template-columns:1fr 1fr;gap:8px 18px}
+  @media(max-width:520px){.bars{grid-template-columns:1fr}}
+  .bar{display:flex;align-items:center;gap:9px}
+  .bar .lab{font-size:11.5px;color:var(--muted);font-weight:600;width:54px;flex:0 0 auto}
+  .bar .track{flex:1;height:6px;background:var(--paper-2);border-radius:4px;overflow:hidden}
+  .bar .fill{height:100%;border-radius:4px;width:0;transition:width .6s cubic-bezier(.2,.7,.2,1)}
+  .bar .sc{font-size:11.5px;font-weight:700;width:24px;text-align:right;flex:0 0 auto;font-family:'Shippori Mincho',serif}
+  .f-taste{background:var(--kaki)}
+  .f-value{background:var(--gold)}
+  .f-rep{background:var(--indigo)}
+  .f-access{background:var(--good)}
+  .f-conv{background:#9a8fb0}
+
+  .why{
+    margin-top:13px;font-size:13.5px;line-height:1.6;color:#352e22;
+    border-top:1px solid var(--paper-2);padding-top:11px;
+  }
+  .why b{color:var(--kaki);font-weight:700}
+  .maplink{display:inline-flex;align-items:center;gap:6px;margin-top:12px;text-decoration:none;font-size:13px;font-weight:700;color:var(--paper);background:var(--kaki);padding:8px 14px;border-radius:9px;transition:.15s}
+  .maplink:hover{background:var(--kaki-soft)}
+  .maplink:active{transform:scale(.97)}
+  .loc-pill{position:absolute;top:-9px;right:14px;font-size:11px;font-weight:700;padding:2px 9px;border-radius:6px;background:var(--indigo);color:var(--paper)}
+
+  footer{margin-top:34px;text-align:center;font-size:12px;color:var(--muted);line-height:1.7}
+  footer .hr{height:1px;background:var(--line);margin:0 auto 18px;max-width:120px}
+</style>
+</head>
+<body>
+<header>
+  <div class="noren"></div>
+  <div class="inner">
+    <div class="eyebrow">Fukuoka · Tenjin Food Score</div>
+    <h1>후쿠오카 텐진 맛집 스코어
+      <span class="jp">天神グルメ・スコアガイド</span>
+    </h1>
+    <p class="sub">구글 리뷰·일본 현지 평가·한국 블로그·유튜브를 취합해 광고성 평가를 거르고, 10개 부문 30곳을 5개 축으로 점수화했습니다.</p>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="method">
+    <h2>스코어링 5축 · 종합 10점 만점</h2>
+    <div class="axes">
+      <span class="axis taste"><span class="dot"></span>맛 (35%)</span>
+      <span class="axis rep"><span class="dot"></span>현지평판 (25%)</span>
+      <span class="axis value"><span class="dot"></span>가성비 (15%)</span>
+      <span class="axis access"><span class="dot"></span>텐진접근성 (12.5%)</span>
+      <span class="axis conv"><span class="dot"></span>편의성 (12.5%)</span>
+    </div>
+    <div class="note">현지평판 = 구글 평점·리뷰 수·일본/한국 커뮤니티 언급. 편의성 = 웨이팅·예약·언어메뉴·영업시간. 리뷰 표본이 적은 곳(★표본 적음)은 점수 신뢰구간이 넓으니 참고만 하세요.</div>
+  </div>
+
+  <nav class="tabs" id="tabs"></nav>
+  <main id="main"></main>
+
+  <footer>
+    <div class="hr"></div>
+    데이터 기준 2026년 6월 · 구글 평점/리뷰 수는 변동됩니다.<br>
+    영업시간·휴무·예약은 방문 전 재확인하세요. 점수는 취합 데이터 기반의 상대 평가입니다.
+  </footer>
+</div>
+
+<script>
+const W={taste:.35,rep:.25,value:.15,access:.125,conv:.125};
+function overall(s){return (s.taste*W.taste+s.rep*W.rep+s.value*W.value+s.access*W.access+s.conv*W.conv);}
+
+// 구글 지도 place_id (한국어 이름 기준). 동명 다른 지점이 아니라 정확히 이 가게로 연결. 없는 곳은 이름 검색으로 폴백.
+const PID={
+"규카츠 모토무라 (파르코점)":"ChIJax0RbrCRQTUR54R-05nTmuE",
+"산큐 우동":"ChIJJwGoZ8CRQTURAPxEIHqxUHw",
+"니쿠덴 (아카사카)":"ChIJm55AMdqTQTURk4USNIusvmQ",
+"타케토라":"ChIJbeA71UaRQTUR0HKTLImA3nU",
+"우나기노에이토":"ChIJJRsQAm-RQTURnIgxRcGbjXM",
+"쿠로다한 (참치덮밥)":"ChIJ9Z6V8R-RQTURPpWlHgwtCX8",
+"신신라멘 텐진본점":"ChIJaVDnv46RQTURWuJE01tjUGk",
+// 로바타야키
+"로바타 신카와바시":"ChIJFUnUdACRQTURVmU27NPYyL0",
+"로바타 산코바시":"ChIJy9pSIpGRQTURYJ-hXl7dh2s",
+"카미나리바시":"ChIJEXUDW5CRQTURbcplqUYvkP8",
+"신가리":"ChIJTbA12IiRQTURS-mg-3xuG18",
+// 타치노미
+"타치노야 하카타":"ChIJXRhqKuyRQTURwAYYlcA0Id4",
+"메구스타 파이브":"ChIJi2Fk7O2RQTURTcufnETF5sE",
+"타치노미 마타아시타":"ChIJB346g5CRQTURvfi9bV68aJ8",
+"타치노미 카도야":"ChIJXXVhoI-RQTURsZJJQSe1EbY",
+"스탠딩바 시프트":"ChIJ_bWZwyqRQTURKozq7pTFc4Y",
+// 텐진 Top 10
+"규카츠 모토무라 (텐진 파르코)":"ChIJax0RbrCRQTUR54R-05nTmuE",
+"쿠로다한 (다이묘)":"ChIJ9Z6V8R-RQTURPpWlHgwtCX8",
+"모츠나베 라쿠텐치 (다이묘)":"ChIJYy3t692RQTURo8ZRYB7ccPs",
+"우나기노에이토 (나카스)":"ChIJJRsQAm-RQTURnIgxRcGbjXM",
+"니쿠덴 (텐진/아카사카)":"ChIJm55AMdqTQTURk4USNIusvmQ",
+"타케토라 (한입교자)":"ChIJbeA71UaRQTUR0HKTLImA3nU",
+"로바타 신카와바시 (히든젬)":"ChIJFUnUdACRQTURVmU27NPYyL0",
+"모츠나베 이치후지 (니시도리)":"ChIJMY-U-oWRQTURfg362xd6ocY",
+"산큐 우동 (멘타이크림)":"ChIJJwGoZ8CRQTURAPxEIHqxUHw",
+"신신라멘 텐진본점 (돈코츠)":"ChIJaVDnv46RQTURWuJE01tjUGk",
+// 하카타 Top 10
+"하카타 규마부시 무사시":"ChIJwcmBwZ2RQTURpei8nRI6s4A",
+"스시 사카이":"ChIJ17cQ-ZORQTURYW5ez_XrhaE",
+"미야치쿠 (미야자키와규)":"ChIJ0af0bpORQTURdeccCkt6u-A",
+"후우도 (가스소바·텐푸라)":"ChIJV9fJA-2RQTURfGEZ09WpdBU",
+"하카타 잇소 본점 (라멘)":"ChIJAQDdFLaRQTURIXKdwYPcIdA",
+"타니야 (규탄 조식)":"ChIJBVmI6seRQTURy3iSW_Cdebc",
+"하마다야 (미즈타키)":"ChIJfwUEYO2RQTURPP2_766ogx4",
+"닌교초 이마한 (스키야키)":"ChIJBVmI6seRQTURtmFXqdZSsKU",
+"하카타 타츠미스시":"ChIJBVIqb-uRQTURKja2K5H_DCE",
+"카이센동 히노데":"ChIJJdvBd8iRQTUR1lYxhyEhybQ",
+// 기존 부문 음식점들
+"돈카츠 와카바":"ChIJO0SHmbCRQTUR9eU6o66LbMs",
+"쿠로마츠 다이묘":"ChIJW_lTOG2RQTUR3P6F9-Q_LD0",
+"카츠동 와카바 이마이즈미":"ChIJ3wbz19SRQTURQMIRuwIDdZI",
+"이치이 스시":"ChIJYTIPm5uRQTURHyB0IT08TtE",
+"효탄즈시":"ChIJp8rFoo-RQTURXgrlDgjG8ho",
+"사시스 텐진":"ChIJp55_RgCRQTURIOB9OXP7uVQ",
+"토메테바 이마이즈미":"ChIJ9wdaS4WRQTUR6EBNud0l1TQ",
+"키세키노테바사키 (니시도리점)":"ChIJCUwZLU2RQTURpL7XHZ4GM5M",
+"키세키노테바사키 (가와바타점)":"ChIJYzTnaGmRQTUR5tqZg5ABpco",
+"야타로 우동":"ChIJrfdTGpGRQTURhaRWpj6V8IY",
+"노코우동 텐진빌딩점":"ChIJqc3HXo6RQTURaLcfX2Emi4o",
+"규센닌":"ChIJk4X47JaRQTURhVLKtw-nB-0",
+"이타다키 (우라텐진)":"ChIJ233sM3ORQTURkGgQf76OhBg",
+"긴샤리 호르몬 이마이즈미":"ChIJZ5SVrMqRQTURmEygkXctqGE",
+"야키니쿠 하나비 2호점":"ChIJI9va-YaRQTUR6tY6vRHVVAo",
+"토리카와야키 구":"ChIJ2YT2woORQTURTPmazNEp_zs",
+"미츠마스 텐진":"ChIJf72_-4ORQTURg1qlK41NlZA",
+"야키토리 634 (무사시)":"ChIJRXR9-5CRQTURqtfJ3nz-6_k",
+"야키토리 사카바 스우":"ChIJxZkM9WWRQTUReDc1orP6qFQ",
+"무사시자":"ChIJU-HAnpaRQTURwxqU4EbTMYg",
+"교자노캇짱 텐진점":"ChIJh2EPUIyRQTURH_iGY6LHfGw",
+"신지대 텐진점":"ChIJTwJ21ruRQTUR_Vg2XgGekQc",
+"요시즈카 우나기야":"ChIJEdRrGJWRQTUR1EMJZc6h5v0",
+"우나토토 다이묘":"ChIJoaFsK1yRQTURxW4cWwpz3K4",
+"후지우나 텐진":"ChIJPV6ZixyRQTUR3oIESuZZdnU",
+"키스이마루":"ChIJPyivy66RQTURzAMqGSqRgPA",
+"이토오카시":"ChIJvSjSGdGRQTURu0y4pYjVtAQ",
+"우오추":"ChIJ6fc0XISRQTURaOh4csxp_VQ",
+"산미 다이묘 중앙점":"ChIJJSbuYdORQTURFcqm-Q88qgo",
+"라멘 카네토라":"ChIJD7BFpICRQTUR5BeGhZW5axY",
+"멘야 가가 텐진":"ChIJD6aiOTyRQTURbaRcFVkc5Xg",
+"이치란 텐진":"ChIJf0k3J46RQTURLqyoFviXK0M"
+};
+function mapUrl(it){
+  const q=encodeURIComponent((it.jp.split(' / ')[0])+' 福岡');
+  const pid=PID[it.ko];
+  return pid
+    ? `https://www.google.com/maps/search/?api=1&query=${q}&query_place_id=${pid}`
+    : `https://www.google.com/maps/search/?api=1&query=${q}`;
+}
+
+const DATA=[
+{cat:"돈카츠",jp:"とんかつ",note:"진짜 돼지 돈카츠(와카바·쿠로마츠) + 규슈 필수 규카츠(모토무라)를 함께 정리. 둘은 다른 메뉴이니 취향대로.",items:[
+  {ko:"돈카츠 와카바",jp:"とんかつ若葉 / Tonkatsu Wakaba",s:{taste:9.3,value:8.0,rep:8.5,access:9.0,conv:6.5},badges:["등심 화이트돈카츠","조리 25분","★4.3·1,833"],why:"<b>저온조리 화이트 돈카츠</b>의 텐진 대표 주자. 옅은 금빛 튀김옷이 가볍고 기름지지 않으며 고기는 육즙이 살아있음. 재즈 흐르는 분위기에 카츠카레도 호평. 단점은 주문 후 20~30분 대기 — 빠른 끼니엔 부적합."},
+  {ko:"쿠로마츠 다이묘",jp:"黒松 大名 / Kuromatsu Daimyo",s:{taste:9.0,value:8.5,rep:8.0,access:8.5,conv:6.0},badges:["부드러움 최상","현금만","★4.5·808"],why:"여러 도시 돈카츠 중 <b>부드러움은 여기가 최고</b>라는 평이 반복. 1,500엔대부터, 트러플 샐러드 드레싱도 인기. 단점이 명확 — <b>현금·소액권만</b> 가능하고 오픈 10분 뒤 반쯤 차서 오픈런 권장."},
+  {ko:"카츠동 와카바 이마이즈미",jp:"かつ丼わか葉 今泉店",s:{taste:8.7,value:9.0,rep:7.5,access:8.5,conv:8.0},badges:["카츠동 전문","밥곱빼기 무료","★4.4·718"],why:"덮밥(카츠동) 특화. <b>계란을 아낌없이</b> 얹고 그릇 밖으로 넘치는 큰 커틀릿. 밥 사이즈 업 무료, 미소시루 포함. 2층 숨은 가게라 한가한 편이라 웨이팅 리스크가 낮음."},
+  {ko:"규카츠 모토무라 (파르코점)",jp:"牛かつもと村 福岡パルコ / Gyukatsu",s:{taste:9.0,value:8.0,rep:9.8,access:9.5,conv:5.5},badges:["규카츠(소고기)","돌판 셀프","★4.9·14,705"],why:"돈카츠는 아니지만 <b>텐진 카츠계 평판 1위</b>(4.9/1.4만건). 레어로 나온 규카츠를 돌판에 취향껏 익히고 여러 소금·소스에 찍어 먹음. 압도적 부드러움 + 가성비. 유일한 적은 <b>웨이팅(피크 최대 2시간)</b> — QR 대기 등록 후 다이묘 산책 추천."},
+]},
+{cat:"스시",jp:"寿司",note:"가성비 오마카세(이치이) → 정통 오마카세(스이교) → 관광 대표·접근성(효탄) 순으로 목적에 맞게.",items:[
+  {ko:"이치이 스시",jp:"いちい寿し / Ichii Sushi",s:{taste:9.4,value:9.5,rep:8.0,access:7.0,conv:6.0},badges:["노부부 오마카세","10관 2,500엔","★4.6·391"],why:"야쿠인 도보권. 노부부가 운영하며 <b>신선도·가성비가 압도적</b> — 셰프 코스 10관이 2,500엔, 오토로 호평이 끊이지 않음. 카운터석뿐이라 좁고 금방 참, <b>예약 권장·일요휴무</b>. 텐진 중심에선 살짝 벗어남."},
+  {ko:"스시 스이교",jp:"鮨 翠魚 / Sushi Suigyo",s:{taste:9.3,value:7.5,rep:8.0,access:7.5,conv:7.5},badges:["오마카세 12,000엔~","영어 가능 셰프","★4.6·217"],why:"제대로 된 <b>오마카세 경험</b>을 원할 때. 코스 12,000엔대, 셰프가 영어로 각 접시를 설명해 외국인 응대가 편함. 분위기 차분, 디저트까지 만족도 높음. 일요휴무, 단가는 높은 편."},
+  {ko:"효탄즈시",jp:"ひょうたん寿司 / Hyotan Sushi",s:{taste:8.7,value:8.0,rep:9.2,access:9.0,conv:5.0},badges:["텐진 대표","사바·소라 신선","★4.2·5,087"],why:"텐진 한복판의 <b>관광 대표 스시</b>(리뷰 5천건). 사바(고등어) 사시미, 구운 소라 등 규슈 특산이 신선하고 가격도 합리적. 명성만큼 <b>웨이팅 1~1.5시간</b>이 단점 — 오픈 전 줄서기 권장."},
+  {ko:"사시스 텐진",jp:"鮨処 さしす / Sashisu",s:{taste:8.8,value:9.0,rep:8.3,access:8.5,conv:6.5},badges:["토로마키 명물","3,000엔 이하","★4.4·634"],why:"<b>1인 3,000엔 이하</b>로 즐기는 가성비 스시. 참다랑어 토로마키가 시그니처, 전통과 모던이 섞인 분위기. 가게가 좁아 대기 발생, <b>수·목 휴무</b>에 19시 전 방문 추천."},
+]},
+{cat:"테바사키",jp:"手羽先",warn:"테바사키 전문점은 전반적으로 평점이 낮습니다(서비스·흡연·관광객 응대 편차). 맛 기준으로 선별했으나 현지평판 점수는 낮게 반영했습니다.",note:"",items:[
+  {ko:"토메테바 이마이즈미",jp:"とめ手羽 今泉",s:{taste:8.3,value:7.5,rep:6.5,access:8.5,conv:7.0},badges:["치킨윙 11/10 평","이자카야형","★4.1·207"],why:"테바사키 전문점 중 <b>평점·맛 균형이 가장 안정적</b>. 치킨윙과 새우 호평(\"11/10\"), 말고기·고로케 등 규슈 안주도 다양. 무한리필 음료 조합 가능. 모츠나베는 평범하다는 평."},
+  {ko:"키세키노테바사키 (니시도리점)",jp:"奇跡の手羽先 西通り店",s:{taste:8.5,value:8.5,rep:5.0,access:9.0,conv:6.0},badges:["윙+음료 무한 코스","현지 Z세대","★3.4·43"],why:"육즙 가득한 <b>테바사키 무한리필 코스</b>(약 2,980엔)에 음료 무한이 강점, 인당 ~3,500엔으로 저렴. \"한국인 거의 없는\" 로컬 분위기. <b>평점이 낮은 건 서비스 편차</b> 때문 — 맛 자체 호평은 분명. 월휴."},
+  {ko:"키세키노테바사키 (가와바타점)",jp:"奇跡の手羽先 川端店",s:{taste:8.3,value:8.0,rep:5.5,access:7.0,conv:5.5},badges:["다양한 윙 맛","흡연 주의","★3.8·126"],why:"마요·레몬 등 <b>윙 플레이버가 다양</b>하고 분위기가 독특. 같은 체인이라 맛 베이스는 동일. 다만 <b>흡연·서비스 응대 편차</b> 후기가 있어 기대치 조절 필요. 월휴, 텐진서 약간 동쪽."},
+]},
+{cat:"우동",jp:"うどん",note:"하카타 우동은 면이 부드러운 게 특징. 멘타이크림(산큐) → 카루비부카케(에비스야) → 24시 야식(야타로)로 목적별 추천.",items:[
+  {ko:"산큐 우동",jp:"三休うどん / Sankyu Udon",s:{taste:9.2,value:9.0,rep:8.5,access:8.5,conv:7.0},badges:["멘타이크림우동","현지 히든젬","★4.7·377"],why:"이마이즈미의 <b>현지 히든젬</b>(4.7). 명란+크림 우동, 바삭한 고보텐·고등어 튀김이 호평이고 우동+카츠동이 1,000엔 초반대로 가성비 최고. 주인 친절·한글 응대 시도. <b>18시 마감·월휴</b>라 시간 체크 필수."},
+  {ko:"에비스야 우동",jp:"えびすやうどん / Ebisuya",s:{taste:8.7,value:8.5,rep:8.8,access:7.0,conv:7.0},badges:["카루비부카케 명물","현금만","★4.4·1,762"],why:"<b>카루비부카케 우동</b>(소고기+크럼블+노른자)이 시그니처. 토리텐도 바삭. 매끈한 면과 합이 좋음. 단점은 <b>현금만·수요일 휴무</b>, 생계란 위생 관련 후기가 일부 있어 위장 약하면 주의."},
+  {ko:"야타로 우동",jp:"やたろう / Yataro Udon",s:{taste:8.3,value:9.2,rep:8.0,access:8.5,conv:8.5},badges:["24시간(일휴)","하카타 우동 정석","★4.0·1,431"],why:"<b>24시간 영업</b>(일요 휴무)의 로컬 야식 성지. 후쿠오카에선 술 후 라멘보다 부드러운 하카타 우동이 정석. 고보텐 우동·카시와 주먹밥 추천. 저렴하지만 <b>현금만</b>."},
+  {ko:"노코우동 텐진빌딩점",jp:"濃麦うどん 天神ビル店",s:{taste:8.5,value:8.7,rep:7.5,access:9.5,conv:8.0},badges:["텐진빌딩 지하","세트 가성비","★4.2·362"],why:"텐진빌딩 지하라 <b>접근성 최상</b>. 텐푸라 우동+밥 세트가 1,390엔으로 가성비, 면이 쫄깃하다는 호평. 근처에 있다면 부담 없이 들르기 좋은 선택지."},
+]},
+{cat:"야키니쿠",jp:"焼肉",note:"흑모와규 프라이빗(니쿠덴) → 골목 히든젬 와규(규센닌) → 곱창+심야(이타다키)로 분위기/메뉴별 선택. 모두 예약 권장.",items:[
+  {ko:"니쿠덴 (아카사카)",jp:"個室焼肉にく田 赤坂 NIKUDEN",s:{taste:9.4,value:8.7,rep:9.0,access:7.5,conv:7.5},badges:["특선 흑모와규","개별룸","★4.8·851"],why:"텐진 다운타운 <b>흑모와규 프라이빗 야키니쿠</b>(4.8). 테이블마다 개별룸이라 분위기 최고, 6,000엔 세트로 둘이 다 못 먹을 양. <b>두꺼운 컷</b>이 얇은 것보다 낫다는 평. 예약 권장, 적자카 쪽이라 텐진 중심선 살짝 거리."},
+  {ko:"규센닌",jp:"焼肉 牛仙人 / Gyusennin",s:{taste:9.4,value:8.5,rep:8.8,access:7.5,conv:6.0},badges:["골목 히든젬","와규 세트 6,980엔","★4.7·1,203"],why:"좁은 골목의 <b>숨은 명소</b> — 모르고 지나칠 만큼. 혀·등심·갈비·안창 등 와규 세트(6,980엔)의 마블링과 부드러움이 발군. 손님 대부분 일본인·한국인. <b>한 달 전 예약 권장·월휴</b>."},
+  {ko:"이타다키 (우라텐진)",jp:"ITADAKI Offal BBQ 裏天神",s:{taste:9.2,value:8.7,rep:8.8,access:8.0,conv:7.5},badges:["곱창+와규","새벽 3시까지","★4.8·422"],why:"<b>곱창과 와규를 캐주얼하게</b>. 양념 소고기 호평, 그릴 위 후드 환기로 쾌적. <b>새벽 3시까지</b> 영업해 야식·2차로 강력. 구글맵 예약이 쉽고 영어 메뉴 있어 외국인 친화."},
+  {ko:"긴샤리 호르몬 이마이즈미",jp:"銀しゃり焼肉 直球ホルモン 今泉店",s:{taste:9.0,value:8.5,rep:9.0,access:8.5,conv:7.5},badges:["흑모와규","영어메뉴","★4.8·786"],why:"친절·에너지 넘치는 서비스로 평이 좋은 곳(4.8). 부위 설명을 곁들여 추천해 주고 <b>세트 메뉴 가성비</b>가 좋음. 밥이 차지고 맛있다는 디테일 호평. 웹 예약 권장."},
+  {ko:"야키니쿠 하나비 2호점",jp:"焼肉花火 2号店",s:{taste:8.8,value:8.7,rep:9.2,access:8.5,conv:8.0},badges:["신축 깔끔","카카오 예약","★4.9·209"],why:"신축이라 <b>깨끗하고 분위기 좋음</b>(4.9). 태블릿 다국어 번역으로 주문 편하고 <b>카카오톡 예약</b> 가능해 한국인 친화. 우설+3~4인 세트 추천. 로컬 감성보단 편안·무난한 한 끼."},
+]},
+{cat:"야키토리",jp:"焼き鳥",note:"후쿠오카 명물 토리카와(닭껍질)에 강한 집 위주. 토리카와구·미츠마스가 닭껍질 끝판왕, 스우는 오마카세 히든젬.",items:[
+  {ko:"토리카와야키 구",jp:"とりかわ焼き 串皮 / Gu",s:{taste:9.0,value:8.7,rep:8.5,access:8.0,conv:7.0},badges:["토리카와 전문","소금 퍼포먼스","★4.5·626"],why:"후쿠오카 명물 <b>토리카와(닭껍질) 전문</b>. 1인당 최소 2개씩 권할 만큼 중독성, 테이블 마늘파우더 조합 추천. 셰프의 소금 뿌리기 퍼포먼스가 볼거리. <b>오토시(기본안주) 200엔 자동 청구</b> 주의."},
+  {ko:"미츠마스 텐진",jp:"みつます 天神 / Mitsumasu",s:{taste:9.0,value:8.8,rep:8.3,access:7.5,conv:7.5},badges:["닭껍질·삼겹 최상","QR 영어","★4.4·559"],why:"<b>닭껍질·삼겹 굽기가 완벽</b>하다는 평이 반복(\"규슈 최고 닭껍질\"). 가격도 합리적이고 QR 영어 메뉴로 주문 편함. 단점은 <b>환기가 약해</b> 옷에 냄새가 밴다는 것 — 세탁 가능한 옷 추천."},
+  {ko:"야키토리 634 (무사시)",jp:"やきとり六三四 武蔵 / 634",s:{taste:9.0,value:8.0,rep:8.5,access:8.5,conv:5.5},badges:["예약 거의 필수","숯향 꼬치","★4.2·997"],why:"인기가 높아 <b>사실상 예약 필수</b>(외국 번호는 어려움). 숯불 향이 살아있는 꼬치, 특히 삼겹이 호평. 따뜻한 분위기와 친절한 응대. 자리 경쟁이 치열한 게 유일한 허들 — 막차 시간대 워크인 노려볼 만."},
+  {ko:"야키토리 사카바 스우",jp:"焼き鳥酒場 すぅ / Suu",s:{taste:9.3,value:8.5,rep:7.5,access:8.0,conv:6.0},badges:["노부부 오마카세","예약 필수","★4.7·79"],why:"노부부가 운영하는 <b>오마카세 야키토리 히든젬</b>. 소금간 꼬치가 부위별로 육즙 가득, 닭 스프도 호평. 와인·음료도 저렴. <b>예약 필수·월휴</b>, 리뷰 표본이 적은 점(79건)은 감안."},
+]},
+{cat:"이자카야",jp:"居酒屋",note:"교자 명가(타케토라) → 화로구이 로바타(무사시자) → 초저가 닭껍질꼬치(신지대)로 분위기/예산별. 타케토라·신지대는 한국 블로그 단골픽.",items:[
+  {ko:"타케토라",jp:"竹虎 / Taketora",s:{taste:8.8,value:8.8,rep:9.3,access:9.5,conv:7.5},badges:["한입교자 명물","텐진역 도보","★4.8·3,902"],why:"텐진 <b>인기 1위급 이자카야</b>(4.8/3,900건, 한국 블로그 단골). 한입 사이즈 교자가 겉바속촉, 맥주와 환상 궁합. 텐진역 도보권에 <b>새벽 2시까지</b>라 2차로 완벽. 흡연 가능·온라인 주문."},
+  {ko:"무사시자",jp:"炉端の むさし座 / Musashiza",s:{taste:8.8,value:8.3,rep:8.5,access:8.0,conv:6.5},badges:["로바타 화로구이","생선·새우 뎅가쿠","★4.2·1,334"],why:"<b>로바타(화로구이) 경험</b>을 원할 때. 생선·새우를 직화로 구워 훈연향이 일품, 감자샐러드까지 호평. 1층 조리 광경이 볼거리이고 직원이 친절·서비스 안주도 줌. <b>예약 권장</b>(6시 이후 만석)."},
+  {ko:"교자노캇짱 텐진점",jp:"餃子のかっちゃん 福岡天神店",s:{taste:8.5,value:8.5,rep:8.8,access:8.5,conv:6.5},badges:["교자 전문","★4.7·2,060"],why:"<b>교자 전문 이자카야</b>(4.7/2천건). 볶음밥도 맛있다는 평. 다만 <b>LINE 친구추가 후 QR 주문</b> 방식이라 진입장벽이 있고, 주말 만석·기본안주 유료 등 호불호가 갈리는 후기도 존재."},
+  {ko:"신지대 텐진점",jp:"新時代 福岡天神店 / Shinjidai",s:{taste:8.0,value:9.5,rep:8.0,access:8.5,conv:6.0},badges:["닭껍질꼬치 초저가","새벽까지","★4.4·2,133"],why:"<b>가성비 끝판왕</b> 체인 이자카야. 닭껍질 꼬치가 바삭·고소하고 인당 1만원 안팎으로 푸짐. 늦게까지 영업해 현지인으로 붐빔. 단 <b>관광객 응대·계산 오버차지 편차</b> 후기가 있어 영수증 확인 권장."},
+]},
+{cat:"장어덮밥",jp:"うなぎ",note:"가성비 평판 갑(에이토) → 전통 노포(요시즈카) → 텐진 한복판 접근성(후지우나). 명물 노포는 비싸고 웨이팅 김.",items:[
+  {ko:"우나기노에이토",jp:"うなぎの八十 / Unagi no Eito",s:{taste:9.0,value:9.3,rep:9.6,access:8.0,conv:7.0},badges:["나카스(도보권)","오차즈케 마무리","★4.9·7,362"],why:"<b>장어 부문 평판 압도적 1위</b>(4.9/7,300건). 나카스라 텐진 도보권. 부드러운 장어+돌판 연출, 다시 부어 먹는 오차즈케 마무리가 호평. <b>40달러대 가성비</b>로 냉동 장어보다 싸다는 평까지. 예약 권장."},
+  {ko:"요시즈카 우나기야",jp:"名代 吉塚うなぎ屋 / Yoshizuka",s:{taste:9.0,value:7.0,rep:9.0,access:7.0,conv:5.5},badges:["전통 노포","★4.4·9,136"],why:"나카스의 <b>대를 잇는 장어 노포</b>(리뷰 9천건). 신발 벗고 전통 복장 응대 등 정통 분위기, 한쪽이 살짝 그을린 장어가 풍미 깊음. 단점이 많음 — <b>비싸고·화수휴·전원집합 후 착석</b> 정책, 호불호 후기도 존재."},
+  {ko:"우나토토 다이묘",jp:"名代 宇奈とと 大名店 / Unatoto",s:{taste:8.5,value:9.5,rep:8.7,access:8.5,conv:8.0},badges:["가성비 장어","조식 가능","★4.7·694"],why:"<b>가성비 장어의 정답</b>. 합리적 가격에 퀄리티 좋은 우나기동, 조식 세트도 있고 오코노미야키·문어구이까지. 1인 식사에도 부담 없음. 사이드는 별도 주문 필요."},
+  {ko:"후지우나 텐진",jp:"博多うなぎ FUJIUNA 天神",s:{taste:8.8,value:8.0,rep:8.0,access:9.5,conv:8.0},badges:["니시테츠 그랜드호텔 1층","텐진 한복판","★4.5·208"],why:"<b>텐진 한복판(니시테츠 그랜드호텔 1층)</b> 접근성 최강. 겉바속촉 직화 장어, 풍미 균형 좋고 잡내 없음. 조용한 분위기로 가벼운 한 끼에 적합. 찜(세이로) 버전과 계란말이는 평범하다는 평."},
+]},
+{cat:"회·생선구이",jp:"刺身・焼魚",note:"참치회덮밥 갑(쿠로다한) → 화로 생선구이 시연(키스이마루) → 조식 생선구이 명물(이토오카시). 키스이마루는 한국 블로그 단골픽.",items:[
+  {ko:"쿠로다한 (참치덮밥)",jp:"鮪のクロダハン / Tuna & Rice Kurodahan",s:{taste:9.3,value:9.0,rep:9.6,access:9.0,conv:6.5},badges:["다이묘","부위별 참치","★4.9·2,324"],why:"다이묘의 <b>참치덮밥 전문 강자</b>(4.9). 블루핀 부위별 참치가 신선·고소하고 볼살·훈제 등 구성이 화려, 사이드·국물도 호평. \"찾으면 뛰어가라\"는 현지 평. 단 <b>웨이팅(1시간 제한)·화요휴무</b>."},
+  {ko:"키스이마루",jp:"博多のうお焼き 喜水丸 / Kisuimaru",s:{taste:9.4,value:8.8,rep:8.5,access:8.5,conv:6.5},badges:["우오야키(생선구이)","오토로·고등어","★4.9·70"],why:"한국 블로그 단골 <b>생선구이 정식 명물</b>. 매일 나가하마 어시장 직송 생선을 카운터에서 셰프가 화로에 구워주고 조미료까지 설명. 오토로·하카타 사바 호평. <b>리뷰 표본 적음(70건)·수요휴무</b> 감안."},
+  {ko:"이토오카시",jp:"いとおかし / Itookashi",s:{taste:9.2,value:8.8,rep:8.7,access:8.0,conv:6.5},badges:["조식 생선구이","마치야 분위기","★4.4·1,420"],why:"<b>조식 생선구이</b>(은대구·고등어)가 시그니처. 사바가 마르지 않고 촉촉, 참치 사시미 퀄리티도 기대 이상. 오래된 마치야 건물의 정취, 친절한 응대. 인기라 <b>오픈런·웨이팅</b> 발생."},
+  {ko:"우오추",jp:"魚忠 / Uochu",s:{taste:8.7,value:8.7,rep:8.5,access:8.0,conv:7.0},badges:["정식·카이센동","태블릿 주문","★4.4·1,414"],why:"<b>자반대구·참치 정식</b>과 카이센동 중심. 메인 1~2개 선택 세트가 푸짐하고 사시미가 신선. 태블릿 주문이라 외국인 편함. <b>수요휴무</b>에 인기 메뉴가 빨리 품절되니 일찍 방문 권장."},
+]},
+{cat:"라멘",jp:"ラーメン",note:"후쿠오카 3대 돈코츠(신신) → 24시 토마토라멘(산미) → 츠케멘 강자(카네토라). 신신은 현지·한국 모두 검증된 텐진 대표.",items:[
+  {ko:"신신라멘 텐진본점",jp:"博多らーめん ShinShin 天神本店",s:{taste:9.0,value:9.0,rep:9.5,access:9.0,conv:6.5},badges:["후쿠오카 3대 돈코츠","볶음밥 필수","★4.3·7,667"],why:"<b>후쿠오카 3대 돈코츠</b> 중 하나, 텐진 본점. 돼지+닭뼈 블렌딩으로 진하면서 끝맛이 맑아 부담 적음, 얇고 곧은 면의 식감이 시그니처. 볶음밥·교자도 단골픽. 현지·한국 모두 호평. <b>화·수휴무·웨이팅</b>(15~45분)."},
+  {ko:"산미 다이묘 중앙점",jp:"三味 天神大名中央店 / Sanmi",s:{taste:8.7,value:9.2,rep:9.0,access:8.5,conv:9.0},badges:["24시간","토마토라멘 명물","★4.6·2,868"],why:"<b>24시간 영업</b>의 만능 카드(4.6). 돈코츠보다 가벼운 <b>토마토라멘</b>이 명물, 키오스크 주문에 토핑 넣어도 1,000엔 이하 가성비. 교자 세트도 저렴. 야식·해장·심야에 가장 든든한 선택."},
+  {ko:"라멘 카네토라",jp:"ラーメン金虎 / Kanetora",s:{taste:9.0,value:8.5,rep:8.8,access:8.0,conv:6.5},badges:["츠케멘 강자","어분 추가","★4.3·3,206"],why:"<b>츠케멘이 특히 강한</b> 집(4.3/3,200건). 쫄깃한 면과 우마미 깊은 진한 츠케 육수, 어분 추가로 농도 조절 가능. 일반 라멘 국물도 \"이렇게 맛있는 건 처음\"이라는 평. 가게가 좁아 웨이팅."},
+  {ko:"멘야 가가 텐진",jp:"麺屋我ガ 天神店 / Menya Gaga",s:{taste:8.8,value:8.7,rep:8.5,access:8.5,conv:8.0},badges:["정통 하카타","자정까지","★4.4·1,360"],why:"<b>정통 하카타 돈코츠</b>를 자정까지. 진한 돈코츠 육수에 면 굳기·매운맛 선택 가능, 하우스 칠리소스가 별미. 교자도 호평. 늦게까지 붐비는 로컬 인기점이라 야식으로도 좋음."},
+  {ko:"이치란 텐진",jp:"一蘭 天神 / Ichiran",s:{taste:8.5,value:8.0,rep:8.8,access:8.5,conv:8.5},badges:["1인 부스","면 커스텀","★4.4·671"],why:"본고장에서 즐기는 <b>이치란</b>. 1인 집중 부스, 면 굳기·매운맛·진하기 커스텀이 강점이고 서비스가 1분 내로 빠름. 위치·접근성 좋음. 다만 지점·시간대별 <b>퀄리티 편차</b> 후기가 있으니 참고."},
+]},
+{cat:"로바타야키",jp:"炉端焼き",note:"카운터에서 셰프가 직접 구워주는 짚불·숯불 스타일. 히든젬 명점(신카와바시) → 한국어 메뉴(산코바시) → 12석 카운터(카미나리바시) 순. 대부분 예약 필수.",items:[
+  {ko:"로바타 신카와바시",jp:"炉端 新川橋 / Robata Shinkawabashi",s:{taste:9.4,value:8.5,rep:8.7,access:8.0,conv:6.0},badges:["히든젬","한국어 일부 응대","★4.9·108"],why:"와타나베도리 2층 안쪽의 <b>찾기 힘든 로바타 히든젬</b>(4.9). 눈앞 화로에서 갓 구운 가리비·생선·고기를 셰프 추천으로 즐기고, <b>가리비 다 먹은 뒤 육수로 리조또</b>(300엔)가 시그니처. 점주가 한국어 약간·부위 설명. 좁고 금방 차서 <b>예약 필수</b>(인스타/전화)."},
+  {ko:"로바타 산코바시",jp:"炉端 三幸橋 / Robata Sankobashi",s:{taste:9.0,value:8.5,rep:8.7,access:8.0,conv:7.0},badges:["한국어 메뉴","가리비 리조또","★4.5·662"],why:"하루요시의 <b>정통 로바타</b>(4.5). 사시미·야키토리 세트와 가리비가 인기, 역시 <b>가리비 육수로 치즈 리조또</b>를 만들어줌. 한국어/일본어 메뉴라 외국인 편함. \"후쿠오카 최고\"라는 단골 평. 2시간제·예약 권장."},
+  {ko:"카미나리바시",jp:"雷橋 / Kaminaribashi",s:{taste:8.9,value:8.5,rep:8.3,access:8.0,conv:6.0},badges:["카운터 12석","숯불","★4.4·345"],why:"와타나베도리의 <b>카운터 12석 소형 로바타</b>(4.4). 셰프가 눈앞에서 숯불로 구워주는 치킨세트·와규스테이크·가리비·카니미소가 호평. 영어 메뉴는 없지만 직원이 인내심 있게 응대. 좌석 한정이라 <b>전화 예약 권장</b>, 약간 연기."},
+  {ko:"신가리",jp:"しんがり / Shingari",s:{taste:8.6,value:8.5,rep:7.8,access:8.5,conv:7.0},badges:["새벽 2시까지","제철 생선","★4.1·238"],why:"마이즈루의 <b>활기찬 로바타</b>(4.1). 눈앞에서 굽는 생선·채소 향이 일품, 제철 생선 요리가 특히 호평이고 후쿠오카 지자케(현지 사케) 셀렉션이 좋음. <b>새벽 2시까지</b>라 2차로 좋음. 인기라 이른 시간·예약 권장."},
+]},
+{cat:"타치노미",jp:"立ち飲み",note:"서서 가볍게 마시는 선술집. 센베로(1,000엔에 술2+안주2) 가성비(타치노야·마타아시타) → 안주 퀄리티(메구스타) → 정통 카쿠우치(카도야). ※일부 외국인 응대 편차 후기 있음.",warn:"타치노미는 좌석 없이 서서 마시는 형태이고, 일부 가게는 외국인·언어 응대 편차나 선불카드 방식이 있습니다. 계산 방식을 미리 확인하세요.",items:[
+  {ko:"타치노야 하카타",jp:"立ち呑み たちのや 博多",s:{taste:8.6,value:9.3,rep:8.3,access:8.5,conv:7.0},badges:["센베로 1,100엔","낮술 가능","★4.7·81"],why:"텐진의 <b>센베로 가성비 타치노미</b>(4.7). <b>1,100엔에 음료 2잔+안주 2개</b>, 보통 1잔 제한인 다른 곳과 달리 맥주 2잔·사케·소주까지 가능. 여성 점주의 따뜻한 분위기, 낮부터 영업해 대낮 한 잔에 좋음. 표본 적음(81건)·수요휴무."},
+  {ko:"메구스타 파이브",jp:"MEGUSTA FIVE standing bar",s:{taste:8.8,value:8.7,rep:8.5,access:8.0,conv:6.5},badges:["안주 퀄리티","새벽 1시까지","★4.6·119"],why:"하루요시의 <b>안주가 고급 레스토랑급</b>인 타치노미(4.6). 소염통 카르파초·훈제 고등어가 호평, 가격은 합리적. 손님·직원과 자연스레 대화하게 되는 구조로 \"후쿠오카 가면 또 가고 싶은 곳\". 서서 먹는 형태라 장시간엔 부담."},
+  {ko:"타치노미 마타아시타",jp:"立ち呑み またあした",s:{taste:8.4,value:9.2,rep:8.2,access:8.0,conv:6.5},badges:["센베로 세트","홈리 분위기","★4.5·122"],why:"와타나베도리 지하의 <b>홈리한 센베로 타치노미</b>(4.5). 항상 센베로 세트(술 2잔+안주 3종) 제공, 주말 이벤트 땐 오후 3시 오픈. 손님·점주가 함께 노래하고 어울리는 정겨운 분위기, 카라오케도 있음. 시간·요일 관계없이 부담 없는 한 잔. 일요휴무."},
+  {ko:"타치노미 카도야",jp:"立ち呑み 角屋 / Tachinomi Kadoya",s:{taste:8.2,value:9.0,rep:7.8,access:9.0,conv:7.0},badges:["정통 카쿠우치","저렴","★3.9·620"],why:"텐진 한복판의 <b>정통 카쿠우치(서서 마시는 선술집)</b>. 어머니 손맛 같은 가정식 안주가 저렴하고, 런치 세트는 550엔. 2층엔 라멘집도 있어 \"신신 줄 서느니 여기\"라는 평. 평점은 낮지만 가성비·접근성·로컬 정취가 핵심."},
+  {ko:"스탠딩바 시프트",jp:"STANDING BAR SHIFT",s:{taste:8.0,value:8.7,rep:9.0,access:8.0,conv:6.0},badges:["올프리(3,000엔)","새벽 5시까지","★4.9·547"],why:"다이묘의 <b>심야 소셜 스탠딩바</b>(4.9). 입장료 3,000엔에 <b>음료 무제한·재입장 자유</b>, 친절한 직원과 20~30대 현지인들로 활기. 음식보다 \"마시고 친구 만드는\" 나이트라이프 스폿 — 텐진 밤문화를 원하면 정답. 21시 오픈."},
+]},
+{cat:"텐진 Top 10",jp:"天神ベスト10",note:"장르 불문 텐진·다이묘·나카스 권역 종합 최고점 Top 10. 평점·리뷰 수·현지 평판·임팩트를 종합했습니다. 카드 하단 버튼으로 바로 지도 연결됩니다.",items:[
+  {ko:"규카츠 모토무라 (텐진 파르코)",jp:"牛かつもと村 福岡パルコ",loc:"텐진·파르코",s:{taste:9.0,value:8.3,rep:9.9,access:9.5,conv:6.0},badges:["규카츠","평점 1위급","★4.9·14,706"],why:"<b>텐진 전체 평판 최상위</b>(4.9/1.47만건). 레어 규카츠를 돌판에 취향껏 익혀 먹는 압도적 부드러움+가성비. 파르코 신관 지하, QR 대기로 회전 관리. 유일한 적은 <b>피크 웨이팅</b>이지만 그 값을 함."},
+  {ko:"쿠로다한 (다이묘)",jp:"鮪のクロダハン 大名",loc:"다이묘",s:{taste:9.3,value:9.0,rep:9.6,access:9.0,conv:6.5},badges:["참치덮밥","부위별 참치","★4.9·2,328"],why:"다이묘의 <b>참치덮밥 성지</b>(4.9). 블루핀 부위별 참치가 신선·고소하고 볼살·훈제 구성이 화려, 국물·사이드까지 호평. \"찾으면 뛰어가라\"는 현지 평. 웨이팅(1시간 제한)·화요휴무."},
+  {ko:"모츠나베 라쿠텐치 (다이묘)",jp:"元祖もつ鍋 楽天地 天神大名店",loc:"다이묘",s:{taste:9.1,value:9.0,rep:9.5,access:9.0,conv:7.0},badges:["모츠나베 명물","후쿠오카 필수","★4.9·5,025"],why:"후쿠오카 명물 <b>모츠나베(곱창전골)의 대표 명가</b>(4.9). 부추가 산처럼 쌓인 진한 국물에 곱창이 신선·부드럽고, 마무리 면·밥까지 완벽. 영어 응대·1인분 가능. 모츠나베 입문이라면 정답. 피크 웨이팅."},
+  {ko:"우나기노에이토 (나카스)",jp:"うなぎの八十 中洲",loc:"나카스",s:{taste:9.0,value:9.3,rep:9.6,access:8.5,conv:7.0},badges:["장어덮밥","오차즈케 마무리","★4.9·7,362"],why:"나카스의 <b>장어덮밥 평판 1위</b>(4.9/7,300건). 부드러운 장어+돌판 연출, 다시 부어 먹는 오차즈케 마무리가 호평. <b>40달러대 가성비</b>로 냉동 장어보다 낫다는 평. 예약 권장."},
+  {ko:"니쿠덴 (텐진/아카사카)",jp:"特選黒毛和牛 個室焼肉 にく田 NIKUDEN",loc:"아카사카",s:{taste:9.4,value:8.7,rep:9.0,access:7.5,conv:7.5},badges:["흑모와규","개별룸","★4.8·854"],why:"<b>흑모와규 프라이빗 야키니쿠</b>(4.8). 테이블마다 개별룸이라 분위기 최고, 6,000엔 세트로 둘이 다 못 먹을 양에 두꺼운 컷이 발군. 예약 권장, 아카사카 쪽이라 텐진 중심선 살짝 거리."},
+  {ko:"타케토라 (한입교자)",jp:"竹虎 / Taketora",loc:"텐진",s:{taste:8.8,value:8.8,rep:9.3,access:9.5,conv:7.5},badges:["한입교자","새벽 2시까지","★4.8·3,912"],why:"텐진 <b>인기 1위급 이자카야</b>(4.8/3,900건). 한입 교자가 겉바속촉, 맥주와 환상 궁합. 텐진역 도보권에 새벽 2시까지라 2차로 완벽. 흡연 가능·온라인 주문."},
+  {ko:"로바타 신카와바시 (히든젬)",jp:"炉端 新川橋",loc:"와타나베도리",s:{taste:9.4,value:8.5,rep:8.7,access:8.0,conv:6.0},badges:["로바타 히든젬","가리비 리조또","★4.9·108"],why:"찾기 힘든 <b>로바타 히든젬</b>(4.9). 화로에서 갓 구운 가리비·생선을 셰프 추천으로, 가리비 육수 리조또가 시그니처. 점주가 한국어 약간. 좁아서 <b>예약 필수</b>. 표본은 적지만 만족도 압도적."},
+  {ko:"모츠나베 이치후지 (니시도리)",jp:"もつ鍋 一藤 天神西通り店",loc:"다이묘",s:{taste:9.1,value:8.8,rep:9.0,access:8.5,conv:6.5},badges:["미소 모츠나베","곱창 신선","★4.7·3,303"],why:"<b>미소 베이스 모츠나베</b>가 강한 명가(4.7). 진한 외관과 달리 잡내 없이 깔끔, 곱창이 부드럽고 채소·두부·면까지 알참. 말고기 사시미도 호평. 피크엔 예약 필수, 국물이 졸면 짜질 수 있음."},
+  {ko:"산큐 우동 (멘타이크림)",jp:"三休うどん / Sankyu Udon",loc:"이마이즈미",s:{taste:9.2,value:9.0,rep:8.5,access:8.5,conv:6.5},badges:["멘타이크림우동","현지 히든젬","★4.7·377"],why:"이마이즈미의 <b>멘타이크림우동 히든젬</b>(4.7). 명란+크림 우동과 바삭한 고보텐·고등어튀김이 호평, 우동+카츠동이 1,000엔 초반대로 가성비 최고. 주인 친절. <b>18시 마감·월휴</b> 주의."},
+  {ko:"신신라멘 텐진본점 (돈코츠)",jp:"博多らーめん ShinShin 天神本店",loc:"텐진",s:{taste:9.0,value:9.0,rep:9.5,access:9.0,conv:6.5},badges:["후쿠오카 3대 돈코츠","볶음밥 필수","★4.3·7,668"],why:"<b>후쿠오카 3대 돈코츠</b> 중 하나, 텐진 본점. 닭뼈 블렌딩으로 진하면서 맑은 끝맛, 얇고 곧은 면이 시그니처. 볶음밥·교자도 단골픽. <b>화·수휴무·웨이팅</b>(15~45분)."},
+]},
+{cat:"하카타 Top 10",jp:"博多ベスト10",note:"장르 불문 하카타역·나카스·기온 권역 종합 최고점 Top 10. 텐진과 떨어진 동쪽 권역이라 따로 정리했습니다. 카드 하단 버튼으로 바로 지도 연결됩니다.",items:[
+  {ko:"하카타 규마부시 무사시",jp:"黒毛和牛 博多牛まぶし 武蔵",loc:"하카타역동",s:{taste:9.3,value:8.7,rep:9.2,access:9.0,conv:6.5},badges:["흑모와규 마부시","SNS 화제","★4.7·685"],why:"하카타역 동쪽의 <b>흑모와규 마부시(덮밥)</b>(4.7). 셰프가 구운 와규를 밥 위에, 여러 양념·돌판으로 다양하게 즐김 — \"일본 전체 통틀어 최고 와규동\"이라는 극찬. 작고 아늑해 웨이팅, <b>큰 사이즈 추천</b>. 화요휴무."},
+  {ko:"스시 사카이",jp:"鮨 さかい / Sushi Sakai",loc:"니시나카스",s:{taste:9.6,value:7.5,rep:9.3,access:8.0,conv:5.5},badges:["미슐랭 3성급","와인 페어링","★4.7·398"],why:"<b>후쿠오카 최고의 스시야</b>(과거 미슐랭 3성). 샤리의 산미 밸런스, 시라코 텐푸라·카라스미가 일품이고 와인 페어링이 명물. 에도마에 정통이면서 도쿄 동급보다 30%+ 저렴. <b>예약 필수·고가</b>, 카운터 경험."},
+  {ko:"미야치쿠 (미야자키와규)",jp:"宮崎牛 みやちく 中洲",loc:"나카스",s:{taste:9.4,value:8.0,rep:9.0,access:8.5,conv:6.5},badges:["A5 미야자키와규","철판 스테이크","★4.5·742"],why:"나카스의 <b>A5 미야자키 와규 철판 스테이크</b>(4.5). 와규 개체번호를 제공할 만큼 진짜배기, 100g 로스 런치코스 4,900엔이 가성비. 소금+생와사비만으로 충분한 풍미. 좌석 한정 <b>예약 권장</b>, 셰프 영어 가능."},
+  {ko:"후우도 (가스소바·텐푸라)",jp:"札幌かすそば と 天ぷら 風土 中洲",loc:"나카스",s:{taste:9.0,value:8.7,rep:9.0,access:8.5,conv:7.0},badges:["심야 5시까지","우니·붕장어 텐푸라","★4.7·1,255"],why:"나카스의 <b>가스소바+텐푸라 심야 명소</b>(4.7, 새벽 5시까지). 매콤 츠케소바, 우니·가리비·붕장어 텐푸라가 호평이고 굴이 신선. 매트차 소금 등 디테일이 좋음. 예약 없이도 들어가기 쉬운 편, 야식 최적."},
+  {ko:"하카타 잇소 본점 (라멘)",jp:"博多一双 博多駅東本店",loc:"하카타역동",s:{taste:9.2,value:9.0,rep:9.3,access:8.5,conv:6.0},badges:["거품 돈코츠","리뷰 7천","★4.0·6,951"],why:"하카타역 동쪽의 <b>거품(泡) 돈코츠 라멘 명가</b>(리뷰 6,900건). 카푸치노처럼 크리미한 거품 국물이 진하면서 의외로 가볍고, 얇은 하카타 면과 궁합 발군. 교자도 호평. <b>오픈런 권장·현금(식권기)</b>, 호불호 갈리는 진한 풍미."},
+  {ko:"타니야 (규탄 조식)",jp:"博多 たんや / Tanya",loc:"하카타 1번가",s:{taste:8.8,value:9.2,rep:8.5,access:9.5,conv:7.5},badges:["규탄 조식","800엔 세트","★4.2·1,697"],why:"하카타역 지하 1번가의 <b>규탄(우설) 조식 가성비 갑</b>(4.2). <b>800엔 미만</b>에 두툼한 규탄 5점+보리밥+소고기스프+멘타이, 밥·커피 무한. 오전 7시 오픈이라 신칸센 타기 전 든든한 한 끼로 최적. 피크 웨이팅."},
+  {ko:"하마다야 (미즈타키)",jp:"博多水炊き 浜田屋 光天",loc:"하카타역",s:{taste:9.0,value:8.7,rep:8.5,access:9.0,conv:7.0},badges:["미즈타키(닭전골)","아뮤플라자 10F","★4.4·509"],why:"후쿠오카 명물 <b>미즈타키(닭 백숙 전골)</b>(4.4). 조미료 없이 닭 육수만으로 끓여 깊은 맛, 닭고기·완자·채소 후 마무리 오지야(죽)까지 코스로 완성. 직원이 먹는 순서를 안내. 하카타역 직결 아뮤플라자 10층, 접근성 좋음."},
+  {ko:"닌교초 이마한 (스키야키)",jp:"人形町今半 JR博多シティ",loc:"하카타역",s:{taste:9.0,value:7.5,rep:8.8,access:9.5,conv:6.5},badges:["스키야키·샤브샤브","도쿄 노포 분점","★4.5·641"],why:"도쿄 노포의 하카타 분점, <b>와규 스키야키·샤브샤브</b>(4.5). 완벽하게 익힌 소고기와 정중한 서비스, 점심 코스가 합리적. JR하카타시티라 접근성 최상. <b>예약 권장</b>, 자체 화장실이 없어 외부 이용·고가는 단점."},
+  {ko:"하카타 타츠미스시",jp:"博多たつみ寿司 総本店",loc:"카와바타",s:{taste:9.0,value:8.7,rep:8.5,access:8.5,conv:6.5},badges:["오마카세 가성비","12관 5,500엔","★4.2·979"],why:"카와바타의 <b>가성비 오마카세 스시</b>(4.2). 12관 5,500엔대로 신선하고 양 푸짐, 다양한 생선을 정성껏 손질. 영·일 메뉴와 친절 응대로 외국인 편함. 셰프 솜씨 구경하는 재미. 월요휴무, 테이블석은 배치 서빙."},
+  {ko:"카이센동 히노데",jp:"海鮮丼 日の出 博多デイトス",loc:"하카타 데이토스",s:{taste:8.8,value:8.8,rep:8.5,access:9.5,conv:7.5},badges:["해산물덮밥","오차즈케 마무리","★4.3·504"],why:"하카타역 데이토스 지하의 <b>해산물덮밥 강자</b>(4.3). 신선한 회덮밥에 깨소스 간장이 별미, 남으면 <b>따뜻한 국물 부어 오차즈케</b>로 마무리. 고등어도 호평. 역 안이라 접근성 최상, 신칸센 전후 식사로 좋음. 위치 찾기 약간 까다로움."},
+]},
+];
+
+// compute & sort
+DATA.forEach(c=>{c.items.forEach(i=>i.ov=overall(i.s));c.items.sort((a,b)=>b.ov-a.ov);});
+
+const tabs=document.getElementById('tabs');
+const main=document.getElementById('main');
+const AX=[["taste","맛","f-taste"],["rep","평판","f-rep"],["value","가성비","f-value"],["access","접근성","f-access"],["conv","편의성","f-conv"]];
+
+DATA.forEach((c,ci)=>{
+  const t=document.createElement('button');
+  t.className='tab'+(ci===0?' on':'');
+  t.innerHTML=`<span class="n">${String(ci+1).padStart(2,'0')}</span>${c.cat}`;
+  t.onclick=()=>{
+    document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));
+    document.querySelectorAll('.section').forEach(x=>x.classList.remove('on'));
+    t.classList.add('on');
+    document.getElementById('sec'+ci).classList.add('on');
+    window.scrollTo({top:tabs.offsetTop-2,behavior:'smooth'});
+    setTimeout(()=>animate(ci),60);
+  };
+  tabs.appendChild(t);
+
+  const sec=document.createElement('section');
+  sec.className='section'+(ci===0?' on':'');
+  sec.id='sec'+ci;
+  let html=`<div class="sec-head"><h3>${c.cat} <span style="font-family:'Shippori Mincho';color:var(--muted);font-weight:600;font-size:16px">${c.jp}</span></h3><span class="cnt">${c.items.length}곳</span></div>`;
+  if(c.warn) html+=`<div class="sec-note"><span>⚠</span><span><b>표기 주의.</b> ${c.warn}</span></div>`;
+  if(c.note) html+=`<div class="sec-note" style="color:var(--muted);background:var(--paper-2);border-color:var(--line)"><span>↳</span><span>${c.note}</span></div>`;
+
+  c.items.forEach((i,idx)=>{
+    const top=idx===0;
+    let bars='';
+    AX.forEach(([k,lab,cls])=>{
+      bars+=`<div class="bar"><span class="lab">${lab}</span><div class="track"><div class="fill ${cls}" data-w="${i.s[k]*10}"></div></div><span class="sc">${i.s[k].toFixed(1)}</span></div>`;
+    });
+    let bd='';
+    i.badges.forEach(b=>{
+      let cl='badge';
+      if(b.includes('★')) cl='badge star';
+      else if(/현금|예약|휴무|주의|웨이팅|편차|적음|오픈런/.test(b)) cl='badge r';
+      else if(/가성비|무료|24시|히든|전문|명물|명가|도보|접근|센베로|미슐랭|와규|돈코츠|모츠나베|3대|1위|규탄|새벽/.test(b)) cl='badge g';
+      bd+=`<span class="${cl}">${b}</span>`;
+    });
+    const isTop=c.cat.indexOf('Top 10')>=0;
+    const rankLabel=isTop?('#'+(idx+1)):(top?'BEST':'#'+(idx+1));
+    const locPill=i.loc?`<span class="loc-pill">${i.loc}</span>`:'';
+    html+=`<div class="card${top?' top':''}">
+      <span class="rank">${rankLabel}</span>
+      ${locPill}
+      <div class="card-top">
+        <div class="stamp"><span class="v">${i.ov.toFixed(1)}</span><span class="l">SCORE</span></div>
+        <div class="meta">
+          <div class="name-ko">${i.ko}</div>
+          <div class="name-jp">${i.jp}</div>
+          <div class="badges">${bd}</div>
+        </div>
+      </div>
+      <div class="bars">${bars}</div>
+      <div class="why">${i.why}</div>
+      <a class="maplink" href="${mapUrl(i)}" target="_blank" rel="noopener">📍 구글 지도에서 열기</a>
+    </div>`;
+  });
+  sec.innerHTML=html;
+  main.appendChild(sec);
+});
+
+function animate(ci){
+  document.querySelectorAll('#sec'+ci+' .fill').forEach(f=>{f.style.width=f.dataset.w+'%';});
+}
+animate(0);
+</script>
+</body>
+</html>
